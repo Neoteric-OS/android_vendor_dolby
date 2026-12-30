@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright (c) 2026 Neoteric OS
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="dolby_enable"
+        android:title="@string/dolby_enable"
+        android:persistent="false" />
+
+    <PreferenceCategory android:title="@string/dolby_profile_title">
+        <com.android.settingslib.widget.LayoutPreference
+            android:key="dolby_profile"
+            android:layout="@layout/dolby_profiles"
+            android:selectable="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/dolby_ieq">
+        <com.android.settingslib.widget.SegmentedButtonPreference
+            android:key="dolby_ieq"
+            android:persistent="false"
+            android:selectable="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory>
+        <com.android.settingslib.widget.SliderPreference
+            android:key="dolby_ieq_strength"
+            android:title="@string/dolby_ieq_strength"
+            android:persistent="false"
+            android:max="16"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/dolby_category_equalizer">
+        <Preference
+            android:key="dolby_preset"
+            android:title="@string/dolby_preset"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_bass"
+            android:title="@string/dolby_bass_enhancer"
+            android:summary="@string/dolby_bass_enhancer_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/dolby_category_dialogue">
+        <com.android.settingslib.widget.SliderPreference
+            android:key="dolby_dialogue"
+            android:title="@string/dolby_dialogue_enhancer"
+            android:persistent="false"
+            android:max="12"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="dolby_reverb"
+            android:title="@string/dolby_reverb_suppression"
+            android:persistent="false"
+            android:max="9"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/dolby_category_spatial">
+        <SwitchPreferenceCompat
+            android:key="dolby_spk_virtualizer"
+            android:title="@string/dolby_spk_virtualizer"
+            android:summary="@string/dolby_spk_virtualizer_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_virtualizer"
+            android:title="@string/dolby_hp_virtualizer"
+            android:summary="@string/dolby_hp_virtualizer_summary"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="dolby_stereo"
+            android:title="@string/dolby_stereo_widening"
+            android:persistent="false"
+            android:max="160"
+            app:min="4"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_volume"
+            android:title="@string/dolby_volume_leveler"
+            android:summary="@string/dolby_volume_leveler_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+</PreferenceScreen>
